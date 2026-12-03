@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Napas — pelacak respirasi</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Napas, beranda">
+          <span class="brand-mark" aria-hidden="true">n.</span>
+          <span>napas<span class="brand-period">.</span></span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Pemrosesan di perangkat</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">LABORATORIUM RESPIRASI · EKSPERIMEN 01</p>
+        <h1>Setiap napas<br />meninggalkan <em>jejak.</em></h1>
+        <p class="intro-copy">
+          Amati gerakan bahu secara langsung dan lihat bagaimana pilihan metode
+          tracking mengubah sinyal respirasi.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Pelacak napas">
+        <div class="monitor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">KAMERA LANGSUNG</p>
+              <h2>Area pengamatan</h2>
+            </div>
+            <span class="live-badge" id="camera-status"><span></span> BELUM AKTIF</span>
+          </div>
+
+          <div class="camera-stage" id="camera-stage">
+            <video id="camera" autoplay muted playsinline aria-label="Tampilan webcam"></video>
+            <canvas id="overlay" aria-label="Titik pelacakan dan area ROI"></canvas>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <div class="camera-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="5" y="12" width="27" height="24" rx="5"></rect>
+                  <path d="m32 20 11-6v20l-11-6"></path>
+                  <circle cx="18.5" cy="24" r="5"></circle>
+                </svg>
+              </div>
+              <strong>Kamera belum dinyalakan</strong>
+              <span>Aktifkan kamera untuk mulai mengukur gerakan bahu.</span>
+            </div>
+            <div class="roi-hint" id="roi-hint" hidden>Seret untuk memilih area bahu</div>
+          </div>
+
+          <div class="camera-controls">
+            <button class="button button-primary" id="camera-button" type="button">Aktifkan kamera</button>
+            <button class="button button-secondary" id="roi-button" type="button" disabled>Scan bahu otomatis</button>
+            <button class="button button-secondary" id="manual-roi-button" type="button" disabled>Atur ROI manual</button>
+            <p class="camera-message" id="camera-message" role="status">
+              Kamera hanya aktif setelah izin diberikan.
+            </p>
+          </div>
+
+          <div class="guidance">
+            <span class="guidance-icon" aria-hidden="true">i</span>
+            <p><strong>Untuk hasil lebih stabil</strong> Duduk tegak, letakkan kamera sejajar bahu pada jarak 1–2 meter, dan pastikan kedua bahu terlihat.</p>
+          </div>
+        </div>
+
+        <aside class="results-panel">
+          <div class="panel-heading result-heading">
+            <div>
+              <p class="eyebrow">ANALISIS REAL-TIME</p>
+              <h2>Hasil pengukuran</h2>
+            </div>
+            <span class="result-icon" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-label">LAJU NAPAS</div>
+            <div class="rate-value"><span id="rate-value">—</span><span class="rate-unit">napas/menit</span></div>
+            <p class="rate-status" id="rate-status" aria-live="polite">Aktifkan kamera untuk memulai</p>
+          </div>
+
+          <div class="method-block">
+            <div class="section-label-row">
+              <label class="section-label" for="method-select">METODE TRACKING</label>
+              <span class="method-tag" id="method-tag">KLASIK</span>
+            </div>
+            <select id="method-select" class="select-control">
+              <option value="classic">Klasik · block matching + deteksi wajah</option>
+              <option value="pose">Pose · MediaPipe</option>
+            </select>
+            <p class="method-description" id="method-description">
+              Deteksi wajah memperkirakan ROI bahu; gerak dilacak dengan block matching, tanpa model pose.
+            </p>
+          </div>
+
+          <div class="method-block preprocessing-block">
+            <div class="section-label-row">
+              <label class="section-label" for="preprocess-select">PRA-PEMROSESAN</label>
+            </div>
+            <select id="preprocess-select" class="select-control">
+              <option value="normalized">Normalisasi lebar bahu</option>
+              <option value="raw">Posisi vertikal mentah</option>
+            </select>
+            <p class="method-description">Penghalusan EMA dan penghilangan baseline diterapkan pada kedua opsi.</p>
+          </div>
+
+          <div class="measurement-meta">
+            <div><span>Durasi rekaman</span><strong id="duration-value">00:00</strong></div>
+            <div><span>Kualitas tracking</span><strong id="tracking-quality">—</strong></div>
+          </div>
+
+          <p class="disclaimer">
+            Estimasi eksperimental, bukan alat diagnosis medis. Gerakan tubuh dan kondisi kamera dapat memengaruhi hasil.
+          </p>
+        </aside>
+      </section>
+
+      <section class="chart-panel" aria-label="Grafik sinyal pernapasan">
+        <div class="chart-heading">
+          <div>
+            <p class="eyebrow">SINYAL GERAKAN BAHU</p>
+            <h2>Ritme dalam waktu</h2>
+          </div>
+          <div class="chart-legend"><span></span> Sinyal napas <small>30 DETIK TERAKHIR</small></div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" aria-label="Grafik sinyal gerakan bahu 30 detik terakhir"></canvas>
+          <div class="chart-empty" id="chart-empty">Grafik akan muncul saat kamera aktif.</div>
+        </div>
+        <div class="chart-axis"><span>30 dtk lalu</span><span>15 dtk</span><span>Sekarang</span></div>
+      </section>
+
+      <footer>
+        <span>PROYEK KULIAH · COMPUTER VISION</span>
+        <span>Privasi: video tidak dikirim atau disimpan.</span>
+      </footer>
+    </main>
+  </body>
+</html>
