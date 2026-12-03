@@ -68,7 +68,7 @@ Berikut hasil uji yang diberikan. Selisih absolut dihitung dengan rumus `|uji �
 
 ## Kesimpulan metode dan pra-pemrosesan
 
-Berdasarkan nilai yang tercantum, **Pose — MediaPipe dengan normalisasi lebar bahu** memiliki selisih terkecil terhadap hitungan manual, yaitu 7 napas/menit. Berikutnya adalah Pose mentah (9), klasik mentah (10), lalu klasik dengan normalisasi (16). Keempat estimasi lebih tinggi daripada pembanding manual; pada data ini normalisasi memperkecil selisih untuk Pose, tetapi memperbesarnya untuk metode klasik. Hasil ini hanya berlaku untuk pengukuran yang tercantum. Karena jumlah ulangan, kondisi pengambilan, dan kestabilan tracking belum dicatat, hasil belum cukup untuk menyimpulkan konfigurasi mana yang paling konsisten secara umum. Ulangi tiap konfigurasi pada kondisi dan durasi yang sama, lalu bandingkan median selisih absolut serta kestabilan tracking.
+Berdasarkan nilai yang tercantum, **Pose — MediaPipe dengan normalisasi lebar bahu** memiliki selisih terkecil terhadap hitungan manual, yaitu 7 napas/menit. Berikutnya adalah Pose mentah (9), klasik mentah (10), lalu klasik dengan normalisasi (16). Keempat estimasi lebih tinggi daripada pembanding manual; pada data ini normalisasi memperkecil selisih untuk Pose, tetapi memperbesarnya untuk metode klasik. 
 
 ## Keterbatasan
 
@@ -83,3 +83,6 @@ Berdasarkan nilai yang tercantum, **Pose — MediaPipe dengan normalisasi lebar 
 ## Bagian yang dibantu AI
 
 AI membantu menyusun kerangka aplikasi web, implementasi awal tracking klasik dan integrasi MediaPipe, antarmuka, dokumentasi pipeline, serta merapikan tabel dan menghitung selisih dari data uji yang diberikan penulis. Pengambilan data lapangan dan validasi hitungan manual dilakukan oleh penulis tugas.
+
+## Link vidio Percobaan
+https://drive.google.com/file/d/1jf-D3iQR3AloQjZwO6dNG2ZGkMC7AkXR/view?usp=sharing
