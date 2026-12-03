@@ -19,7 +19,7 @@ URL tersebut aktif setelah GitHub Pages diaktifkan untuk repository ini. Di GitH
 
 ## Rancangan Pipeline
 
-![Diagram pipeline aplikasi pelacak napas](C:\Users\USER\Documents\GitHub\stm-if25-40305-123140141\03_respiratory_tracking\pipeline-respiratory-tracking.png)
+![Diagram pipeline aplikasi pelacak napas](./pipeline-respiratory-tracking.png)
 
 ### Alasan tiap langkah
 
