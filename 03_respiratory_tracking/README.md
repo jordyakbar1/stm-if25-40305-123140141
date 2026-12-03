@@ -5,8 +5,7 @@ Aplikasi web statis untuk membandingkan pelacakan gerakan bahu klasik dan landma
 ## URL aplikasi
 
 
-
-URL tersebut aktif setelah GitHub Pages diaktifkan untuk repository ini. Di GitHub, buka **Settings → Pages**, pilih branch `main` dan folder `/(root)`, lalu simpan. Aplikasi tidak memerlukan proses build.
+https://jordyakbar1.github.io/stm-if25-40305-123140141/03_respiratory_tracking/
 
 ## Cara pakai
 
