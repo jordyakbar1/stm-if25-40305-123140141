@@ -23,9 +23,9 @@ https://jordyakbar1.github.io/stm-if25-40305-123140141/03_respiratory_tracking/
 ### Alasan tiap langkah
 
 - **Webcam live:** meminta izin eksplisit dan membaca frame langsung; tidak ada jalur unggah video.
-- **Klasik — deteksi wajah + block matching:** tombol **Scan bahu otomatis** menjalankan MediaPipe Face Detector untuk menemukan kotak wajah, lalu memperkirakan ROI bahu tepat di bawahnya. Model deteksi wajah hanya membantu inisialisasi ROI; pelacakan gerak berikutnya tetap menggunakan block matching, bukan landmark pose. Perkiraan ROI bukan deteksi bahu langsung: periksa kotak yang tampil dan koreksi dengan **Sesuaikan ROI** bila perlu. Jika wajah tidak ditemukan setelah 15 detik atau model gagal dimuat, gunakan ROI manual.
+- **Klasik  deteksi wajah + block matching:** tombol **Scan bahu otomatis** menjalankan MediaPipe Face Detector untuk menemukan kotak wajah, lalu memperkirakan ROI bahu tepat di bawahnya. Model deteksi wajah hanya membantu inisialisasi ROI; pelacakan gerak berikutnya tetap menggunakan block matching, bukan landmark pose. Perkiraan ROI bukan deteksi bahu langsung: periksa kotak yang tampil dan koreksi dengan **Sesuaikan ROI** bila perlu. Jika wajah tidak ditemukan setelah 15 detik atau model gagal dimuat, gunakan ROI manual.
 - **Block matching:** grid patch 4 × 3 di dalam ROI dicocokkan ke frame berikutnya lewat pencarian lokal ±9 piksel. Patch dengan galat rata-rata intensitas di bawah 32 dianggap cocok; posisi vertikal rata-rata patch yang valid menjadi sinyal. Cara ini tidak memakai pose landmark, tetapi peka terhadap tekstur, perubahan cahaya, gerakan kamera, dan kesalahan ROI.
-- **Pose — MediaPipe:** menggunakan landmark bahu kiri/kanan (indeks 11 dan 12). Rata-rata posisi vertikal kedua bahu mengurangi ketergantungan pada satu sisi; jarak mendatar antarbahu dipakai sebagai ukuran lebar bahu.
+- **Pose  MediaPipe:** menggunakan landmark bahu kiri/kanan (indeks 11 dan 12). Rata-rata posisi vertikal kedua bahu mengurangi ketergantungan pada satu sisi; jarak mendatar antarbahu dipakai sebagai ukuran lebar bahu.
 - **Pra-pemrosesan:** opsi mentah memakai posisi vertikal; opsi normalisasi membagi posisi dengan jarak antarbahu (klasik: lebar ROI sebagai proksi). Sinyal dibalik karena koordinat gambar bertambah ke bawah, sehingga gerakan bahu ke atas menjadi puncak positif. EMA mengurangi jitter cepat dan baseline adaptif mengurangi perubahan posisi lambat.
 - **Deteksi puncak:** kandidat puncak harus melewati ambang relatif terhadap variasi sinyal terbaru. Puncak dipisahkan minimal 1,5 detik; laju dihitung dari median interval puncak yang masuk akal. Estimasi ditahan sampai tersedia minimal 15 detik data dan sekurangnya dua puncak.
 - **Visualisasi:** plot menggeser jendela 30 detik secara real-time; status kualitas tracking dan status data belum cukup membantu menilai hasil, bukan hanya angka laju.
@@ -59,12 +59,6 @@ Berikut hasil uji yang diberikan. Selisih absolut dihitung dengan rumus `|uji �
 
 ![Gambar tabel hasil uji respirasi](./tabel-hasil-uji.jpg)
 
-| Metode | Pra-pemrosesan | Uji (napas/menit) | Pembanding manual (napas/menit) | Selisih absolut (napas/menit) |
-|---|---|---:|---:|---:|
-| Klasik — block matching | Mentah | 26 | 16 | 10 |
-| Klasik — block matching | Normalisasi lebar bahu | 33 | 17 | 16 |
-| Pose — MediaPipe | Mentah | 25 | 16 | 9 |
-| Pose — MediaPipe | Normalisasi lebar bahu | 26 | 19 | 7 |
 
 ## Kesimpulan metode dan pra-pemrosesan
 
